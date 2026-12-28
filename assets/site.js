@@ -18,10 +18,4 @@ function show() {
 addEventListener('hashchange', show);
 show();
 
-const root = document.documentElement;
-document.getElementById('theme').addEventListener('click', () => {
-  const dark = root.dataset.theme !== 'light';
-  root.dataset.theme = dark ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-});
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 8), { passive: true });

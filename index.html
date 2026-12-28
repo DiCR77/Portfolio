@@ -39,9 +39,8 @@
 }
 </script>
 <script>
-  // Avant le premier affichage : thème choisi, et une seule page visible à la fois.
+  // Avant le premier affichage : une seule page visible à la fois.
   document.documentElement.classList.add('js');
-  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
 </script>
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -59,7 +58,6 @@
     <a href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9.5V17a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/></svg><span>Projets</span></a>
   </nav>
   <div class="side">
-    <button id="theme" type="button" aria-label="Changer entre mode clair et mode sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
     <a class="btn small" href="#contact">Contact</a>
   </div>
 </header>
@@ -150,7 +148,6 @@
     <li><a href="#projet-audit"><img src="assets/3d-audit.webp" width="1200" height="750" alt="" loading="lazy"><div><h2>Trouver les comptes à risque en un seul script</h2><p>Comptes oubliés, mots de passe éternels, administrateurs inactifs.</p><span class="tech">PowerShell, Active Directory</span><span class="more">Voir comment</span></div></a></li>
     <li><a href="#projet-fps"><img src="assets/3d-fps.webp" width="1200" height="750" alt="" loading="lazy"><div><h2>23 % d'images par seconde en plus sur Windows 11</h2><p>DiFPSBoost, l'application que j'ai développée en C#. Résultat mesuré sur mon PC.</p><span class="tech">C#, WPF, .NET</span><span class="more">Voir comment</span></div></a></li>
   </ul>
-  <p class="also"><b>Aussi en lab, sur Azure :</b> machines virtuelles, réseaux virtuels (VNet) et règles de filtrage (NSG).</p>
 </section>
 
 <section class="page detail" id="projet-intune" data-title="Lab Modern Workplace" data-tab="projets" tabindex="-1">

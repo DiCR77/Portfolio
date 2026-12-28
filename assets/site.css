@@ -196,7 +196,6 @@ figcaption b { color: var(--ink); font-weight: 600; }
 /* Contact */
 .contact { min-height: calc(100svh - 72px); }
 .mail { display: inline-block; color: var(--ink); font-size: clamp(27px, 5vw, 58px); line-height: 1.2; font-weight: 550; letter-spacing: -.04em; text-decoration-thickness: 2px; text-decoration-color: var(--blue); text-underline-offset: .16em; }
-.contact p { max-width: 42ch; margin-block: 22px 30px; font-size: 19px; }
 
 @media (max-width: 1150px) {
   /* Le ruban s'efface derrière le texte */

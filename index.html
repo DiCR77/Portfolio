@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diae Darraz | Administrateur systèmes et modern workplace</title>
 <meta name="description" content="Diae Darraz, administrateur systèmes à Bruxelles. Réseau, Microsoft 365, Entra ID, Intune et Active Directory. Certifié Microsoft SC-900.">
 <meta name="author" content="Diae Darraz">
@@ -18,10 +18,9 @@
 <meta property="og:locale" content="fr_BE">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" content="#ffcf24">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffcf24'/><path d='M6 8h20v16h-5v3H11v-3H6z' fill='%2316181b'/><path d='M10 8v6M14 8v6M18 8v6M22 8v6' stroke='%23ffcf24' stroke-width='2'/></svg>">
-<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-
+<meta name="theme-color" content="#0a0d14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0d14'/><path d='M5 27C13 24 18 17 20 5h4C22 18 16 26 9 27z' fill='%238ec5ff'/><path d='M13 27c7-3 12-10 14-20v9c-2 5-5 9-9 11z' fill='%232f7dff'/></svg>">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,379 +39,122 @@
   "knowsAbout": ["Microsoft 365", "Entra ID", "Intune", "Active Directory", "Windows Server", "PowerShell", "Cisco", "Fortinet"]
 }
 </script>
-
 <script>
-  // Avant le premier affichage, pour éviter un flash de la mauvaise couleur.
+  // Avant le premier affichage : thème choisi, et une seule page visible à la fois.
+  document.documentElement.classList.add('js');
   try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
 </script>
-
-<style>
-@font-face {
-  font-family: Archivo; src: url(assets/archivo.woff2) format('woff2');
-  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
-}
-:root {
-  color-scheme: light dark;
-  --yellow: #ffcf24;
-  --black: #16181b;
-  --aqua: #12b5b0;
-  --bg: light-dark(#ffffff, #16181b);
-  --ink: light-dark(#16181b, #f3f3f0);
-  --soft: light-dark(#54585e, #b3b7bc);
-  --line: light-dark(#d9dbdd, #3a3e43);
-  --panel: light-dark(#f1f2f2, #212429);
-  --link: light-dark(#00696a, #4fd8d2);
-}
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
-
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Archivo, 'Helvetica Neue', Arial, sans-serif; overflow-x: clip; }
-img, svg { display: block; max-width: 100%; }
-img { height: auto; }
-a { color: var(--link); text-underline-offset: 3px; }
-:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
-h1, h2, h3 { margin: 0; line-height: 1.05; font-stretch: 112%; font-weight: 750; text-wrap: balance; }
-h2 { font-size: clamp(32px, 4.6vw, 52px); letter-spacing: -.02em; }
-h3 { font-size: clamp(25px, 3vw, 36px); letter-spacing: -.015em; }
-p { margin: 0; max-width: 62ch; text-wrap: pretty; }
-ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
-
-.band { padding: clamp(56px, 8vw, 112px) max(5vw, 18px, calc((100vw - 1240px) / 2)); }
-.skip { position: absolute; left: -999px; z-index: 3; background: var(--black); color: #fff; padding: 12px 18px; }
-.skip:focus { left: 12px; top: 12px; }
-
-/* Barre du haut */
-.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding-block: 8px; background: var(--yellow); color: var(--black); }
-.top a, .top button { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; font: inherit; font-size: 16px; font-weight: 550; text-decoration: none; background: none; border: 0; cursor: pointer; }
-.top a:hover, .top button:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.top .name { margin: 0 auto 0 -12px; font-weight: 750; font-stretch: 112%; }
-.top button { margin-right: -12px; }
-.top svg { width: 22px; height: 22px; }
-
-/* Accueil */
-.hero { padding-block: clamp(24px, 4vw, 56px) 0; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); background: var(--yellow); color: var(--black); overflow: hidden; }
-.hero-text { padding-bottom: clamp(40px, 6vw, 88px); align-self: center; }
-.hero h1 { font-size: clamp(48px, 7.6vw, 104px); line-height: .93; font-weight: 800; letter-spacing: -.035em; }
-.hero .role { margin-top: 22px; font-size: clamp(21px, 2.1vw, 28px); line-height: 1.2; font-weight: 650; max-width: 22ch; }
-.hero .now { margin-top: 18px; font-size: 18px; max-width: 46ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 2px solid var(--black); border-radius: 6px; color: var(--black); font-weight: 650; text-decoration: none; }
-.btn.full { background: var(--black); color: #fff; }
-.btn:hover { background: #fff; color: var(--black); }
-.rack { width: 100%; max-width: 560px; justify-self: end; align-self: end; margin-bottom: -56px; }
-.rack a:hover .face, .rack a:focus-visible .face { fill: #43494f; }
-.rack a:focus-visible { outline: none; }
-.rack a:focus-visible .face { stroke: var(--aqua); stroke-width: 4; }
-.rack text { font-family: Archivo, Arial, sans-serif; }
-@media (prefers-reduced-motion: no-preference) {
-  .led { animation: blink 2.6s steps(1) infinite; }
-  .led.b { animation-duration: 1.7s; animation-delay: -.6s; }
-  .led.c { animation-duration: 3.3s; animation-delay: -1.2s; }
-}
-@keyframes blink { 0%, 100% { opacity: 1; } 42% { opacity: .25; } 50% { opacity: 1; } 71% { opacity: .25; } 76% { opacity: 1; } }
-
-.lead { margin-top: 28px; font-size: clamp(20px, 2vw, 25px); line-height: 1.45; max-width: 58ch; }
-
-/* Projets */
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
-.card { display: flex; flex-direction: column; height: 100%; padding-bottom: 26px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; color: inherit; text-decoration: none; }
-.card h3, .card p, .card .more { margin-inline: 26px; }
-.card h3 { margin-top: 24px; font-size: clamp(23px, 2.4vw, 30px); }
-.card p { margin-block: 10px 18px; }
-.card .more { margin-top: auto; align-self: start; font-weight: 650; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.card:hover { border-color: var(--ink); }
-.card:hover .more { text-decoration-thickness: 3px; }
-.view { display: grid; align-items: center; height: 220px; padding: 0 26px; overflow: hidden; background: var(--yellow); color: #16181b; }
-.view.soc { align-items: start; padding-top: 26px; }
-.view.audit { background: #16181b; color: #e9eaea; }
-.view img { width: 100%; border-radius: 4px; }
-.view pre { margin: 0; overflow: hidden; font: 15px/1.6 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; }
-.view pre b { color: var(--yellow); font-weight: 400; }
-.mini { display: grid; gap: 10px; }
-.mini span { padding: 12px 14px; border-radius: 3px; background: #fff; text-align: right; font-size: 20px; font-weight: 700; }
-.mini span + span { background: #16181b; color: #fff; }
-
-dialog.project { width: min(1180px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); padding: 0 clamp(18px, 4vw, 56px) clamp(28px, 4vw, 56px); border: 0; border-radius: 8px; background: var(--bg); color: var(--ink); overscroll-behavior: contain; }
-dialog.project::backdrop { background: rgb(10 11 12 / .72); }
-dialog.project form { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding-block: 14px; background: var(--bg); }
-dialog .report { padding: 22px; font-size: 13px; }
-dialog .btn { font: inherit; font-weight: 650; cursor: pointer; }
-dialog .btn:hover { background: var(--yellow); color: #16181b; }
-html:has(dialog[open]) { overflow: hidden; }
-.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 80px); margin-bottom: 36px; }
-.head p + p { margin-top: 14px; }
-.tags { margin-top: 14px; color: var(--soft); font-size: 16px; }
-.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(28px, 4vw, 64px); align-items: start; }
-.split .tags { margin-block: 14px 20px; }
-.repo { display: inline-block; padding-block: 10px; font-weight: 650; }
-.shots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; align-items: start; }
-.wide { grid-column: span 12; } .half { grid-column: span 6; } .large { grid-column: span 7; } .small { grid-column: span 5; }
-.stack { display: grid; gap: 28px; }
-.shots a { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
-.shots a:hover { border-color: var(--link); }
-.shots img { width: 100%; }
-figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--soft); max-width: 62ch; }
-figcaption b { color: var(--ink); font-weight: 650; }
-
-.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 36px; border-radius: 6px; overflow: hidden; background: var(--yellow); color: var(--black); }
-.flow li { position: relative; padding: 20px 18px 22px 34px; }
-.flow li:first-child { padding-left: 22px; }
-.flow li + li::before { content: ''; position: absolute; left: 6px; top: 24px; width: 12px; height: 12px; border: solid var(--black); border-width: 3px 3px 0 0; rotate: 45deg; }
-.flow b { display: block; font-size: 19px; line-height: 1.2; font-weight: 700; }
-.flow span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; }
-.flow.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-.report { overflow-x: auto; margin: 0; padding: 26px 28px; border-radius: 6px; background: #16181b; color: #e9eaea; border: 1px solid var(--line); font: 15px/1.6 ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; }
-.report b { color: var(--yellow); font-weight: 400; }
-
-.bench { display: grid; gap: 24px; }
-.bench dt { font-weight: 650; margin-bottom: 8px; }
-.bench dd { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 6px; font-size: 15px; color: var(--soft); }
-.bar { display: flex; align-items: center; justify-content: flex-end; height: 34px; padding-right: 10px; border-radius: 3px; background: var(--line); color: var(--ink); font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.after .bar { background: var(--yellow); color: var(--black); }
-.also { margin-top: clamp(48px, 7vw, 92px); padding: 24px 28px; background: var(--panel); border-radius: 6px; }
-.also p { max-width: 80ch; }
-
-/* Parcours */
-.dark { background: light-dark(#16181b, #0d0e10); color: #f3f3f0; --ink: #f3f3f0; --soft: #b9bdc1; --line: #3d4147; --link: #4fd8d2; }
-.jobs { margin-top: 48px; }
-.jobs > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(24px, 4vw, 64px); padding-block: 32px; border-top: 1px solid var(--line); }
-.jobs .when { margin-bottom: 8px; font-size: 18px; font-weight: 650; }
-.jobs h3 { font-size: clamp(23px, 2.4vw, 30px); }
-.jobs .title { margin-top: 6px; font-size: 18px; color: var(--soft); }
-.jobs ul { align-content: start; display: grid; gap: 8px; }
-.jobs ul li { padding-left: 22px; position: relative; max-width: 68ch; }
-.jobs ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 10px; height: 3px; background: var(--yellow); }
-.jobs .current { border-top: 0; background: var(--yellow); color: var(--black); --soft: #3d3515; margin-inline: -28px; padding: 32px 28px; border-radius: 6px; }
-.jobs .current h3 { font-size: clamp(30px, 4vw, 48px); }
-.jobs .current ul { gap: 14px; }
-.jobs .current ul li::before { background: var(--black); }
-
-/* Compétences */
-.skills { margin-top: 44px; }
-.skills div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 4px 24px; padding-block: 20px; border-top: 1px solid var(--line); }
-.skills dt { font-weight: 700; padding-top: 3px; }
-.skills dd { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.4; }
-.study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(56px, 7vw, 88px); }
-.study h3 { font-size: 24px; margin-bottom: 18px; }
-.study li { padding-block: 12px; border-top: 1px solid var(--line); }
-.study b { display: block; font-weight: 650; }
-.study span { color: var(--soft); font-size: 16px; }
-.study .main { margin-bottom: 12px; padding: 18px 20px; border: 0; border-radius: 6px; background: var(--yellow); color: var(--black); }
-.study .main b { font-size: 26px; line-height: 1.15; font-weight: 750; }
-.study .main span { display: block; margin-top: 6px; color: var(--black); }
-
-/* Contact */
-.contact { background: var(--yellow); color: var(--black); }
-.contact .mail { display: inline-block; margin-top: 26px; color: inherit; font-size: clamp(25px, 5.6vw, 72px); line-height: 1.15; font-weight: 750; letter-spacing: -.025em; text-decoration-thickness: .06em; text-underline-offset: .12em; }
-.contact p { margin-top: 18px; font-size: 19px; }
-.contact :focus-visible, .hero .btn:focus-visible, .top :focus-visible { outline-color: var(--black); }
-
-@media (max-width: 860px) {
-  .hero, .head, .split { grid-template-columns: minmax(0, 1fr); }
-  .hero-text { padding-bottom: 0; }
-  .rack { justify-self: center; margin-bottom: -30px; }
-  .study { grid-template-columns: minmax(0, 1fr); }
-  .flow, .flow.three { grid-template-columns: minmax(0, 1fr); }
-  .flow li, .flow li:first-child { padding: 14px 20px 14px 52px; }
-  .flow li::before, .flow li + li::before { content: ''; position: absolute; left: 20px; top: 16px; width: 12px; height: 12px; border: solid var(--black); border-width: 0 3px 3px 0; rotate: 45deg; }
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .half, .large, .small { grid-column: span 12; }
-  .jobs > li, .skills div { grid-template-columns: minmax(0, 1fr); }
-  .jobs .current { margin-inline: 0; padding: 26px 20px; }
-}
-@media (max-width: 560px) {
-  .top { gap: 0; padding-block: 4px; }
-  .top a, .top button { padding-inline: 5px; font-size: 14px; }
-  .top .name { display: none; }
-  .top a:nth-child(2) { margin-left: -5px; }
-  .top button { margin-left: auto; margin-right: -8px; }
-  .report { padding: 18px; font-size: 13px; }
-}
-@media (max-width: 370px) { .top a, .top button { font-size: 13px; padding-inline: 4px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<a class="skip" href="#profil">Aller au contenu</a>
+<a class="skip" href="#experiences">Aller aux expériences</a>
 
-<nav class="top band" aria-label="Navigation principale">
+<header class="top">
   <a class="name" href="#accueil">Diae Darraz</a>
-  <a href="#profil">Profil</a>
-  <a href="#parcours">Parcours</a>
-  <a href="#competences">Compétences</a>
-  <a href="#projets">Projets</a>
-  <a href="#contact">Contact</a>
-  <button id="theme" type="button" aria-label="Changer entre mode clair et mode sombre">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-  </button>
-</nav>
-
-<header class="hero band" id="accueil">
-  <div class="hero-text">
-    <h1>Diae Darraz</h1>
-    <p class="role">Administrateur systèmes et modern workplace</p>
-    <p class="now">Je gère les postes, le réseau et le support de l'ISIB, à la HE2B, sur deux campus. Certifié Microsoft SC-900, ouvert aux belles opportunités.</p>
-    <div class="actions">
-      <a class="btn full" href="mailto:diae684@gmail.com">M'écrire</a>
-      <a class="btn" href="https://linkedin.com/in/diaedarraz">LinkedIn</a>
-      <a class="btn" href="https://github.com/DiCR77">GitHub</a>
-    </div>
+  <nav aria-label="Pages du site">
+    <a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a>
+    <a href="#experiences"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3.5 12.5h17"/></svg><span>Expériences</span></a>
+    <a href="#formation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.5V16c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2v-4.5"/></svg><span>Formation</span></a>
+    <a href="#competences"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M7.5 7.250h.01M7.5 16.750h.01M11 7.250h5.5M11 16.750h5.5"/></svg><span>Compétences</span></a>
+    <a href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9.5V17a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/></svg><span>Projets</span></a>
+  </nav>
+  <div class="side">
+    <button id="theme" type="button" aria-label="Changer entre mode clair et mode sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <a class="btn small" href="#contact">Contact</a>
   </div>
-
-  <!-- Baie réseau : chaque serveur mène à un domaine de compétences -->
-  <svg class="rack" viewBox="0 0 560 690" role="group" aria-label="Baie réseau illustrée. Chaque serveur mène à un domaine de compétences.">
-    <defs>
-      <linearGradient id="rail"><stop offset="0" stop-color="#4b5157"/><stop offset=".35" stop-color="#2c3034"/><stop offset="1" stop-color="#1c1f22"/></linearGradient>
-      <linearGradient id="face" x2="0" y2="1"><stop offset="0" stop-color="#383d42"/><stop offset="1" stop-color="#2a2e32"/></linearGradient>
-      <g id="port"><rect width="20" height="18" rx="2" fill="#0b0c0d"/><path d="M4 18v-9h3V6h6v3h3v9z" fill="#2d3135"/></g>
-      <g id="bay"><rect width="17" height="56" rx="2" fill="#121416"/><rect x="3" y="4" width="11" height="38" rx="1" fill="#23272a"/><path d="M5 9h7M5 14h7M5 19h7M5 24h7" stroke="#0b0c0d" stroke-width="2"/><circle cx="8.5" cy="49" r="2.5" fill="#12b5b0"/></g>
-      <g id="screws" fill="#0d0e0f"><circle cx="38" cy="14" r="4"/><circle cx="522" cy="14" r="4"/></g>
-    </defs>
-
-    <path d="M546 26l34 40v640h-34z" fill="#c79c00"/>
-    <rect x="14" y="10" width="532" height="700" rx="8" fill="url(#rail)"/>
-    <rect x="52" y="34" width="456" height="676" fill="#0a0b0c"/>
-    <path d="M22 11h516" stroke="#7b8289" stroke-width="2"/>
-    <use href="#screws" y="14"/><use href="#screws" y="118"/><use href="#screws" y="222"/><use href="#screws" y="326"/><use href="#screws" y="430"/><use href="#screws" y="534"/>
-
-    <!-- Panneau de brassage -->
-    <rect x="52" y="42" width="456" height="62" rx="3" fill="url(#face)"/>
-    <g id="ports">
-      <use href="#port" x="72" y="64"/><use href="#port" x="97" y="64"/><use href="#port" x="122" y="64"/><use href="#port" x="147" y="64"/>
-      <use href="#port" x="182" y="64"/><use href="#port" x="207" y="64"/><use href="#port" x="232" y="64"/><use href="#port" x="257" y="64"/>
-      <use href="#port" x="292" y="64"/><use href="#port" x="317" y="64"/><use href="#port" x="342" y="64"/><use href="#port" x="367" y="64"/>
-      <use href="#port" x="402" y="64"/><use href="#port" x="427" y="64"/><use href="#port" x="452" y="64"/><use href="#port" x="477" y="64"/>
-    </g>
-    <path d="M72 55h95M182 55h95M292 55h95M402 55h95" stroke="#8d949a" stroke-width="3"/>
-
-    <!-- Serveurs -->
-    <g font-size="25" font-weight="650" fill="#fff">
-      <a href="#c-workplace"><rect class="face" x="52" y="114" width="456" height="92" rx="3" fill="url(#face)"/><text x="98" y="156">Modern workplace</text><text x="98" y="184" font-size="21" font-weight="450" fill="#c9cdd0">Microsoft 365, Entra, Intune</text><circle class="led" cx="76" cy="147" r="6" fill="#ffcf24"/></a>
-      <a href="#c-systemes"><rect class="face" x="52" y="216" width="456" height="92" rx="3" fill="url(#face)"/><text x="98" y="258">Systèmes</text><text x="98" y="286" font-size="21" font-weight="450" fill="#c9cdd0">Windows Server, AD</text><circle class="led b" cx="76" cy="249" r="6" fill="#12b5b0"/></a>
-      <a href="#c-reseau"><rect class="face" x="52" y="318" width="456" height="92" rx="3" fill="url(#face)"/><text x="98" y="360">Réseau</text><text x="98" y="388" font-size="21" font-weight="450" fill="#c9cdd0">Cisco, Fortinet, pfSense</text><circle class="led c" cx="76" cy="351" r="6" fill="#ffcf24"/></a>
-      <a href="#c-support"><rect class="face" x="52" y="420" width="456" height="92" rx="3" fill="url(#face)"/><text x="98" y="462">Support</text><text x="98" y="490" font-size="21" font-weight="450" fill="#c9cdd0">N1 à N3, ServiceNow</text><circle class="led b" cx="76" cy="453" r="6" fill="#12b5b0"/></a>
-    </g>
-    <g pointer-events="none">
-      <use href="#bay" x="424" y="132"/><use href="#bay" x="445" y="132"/><use href="#bay" x="466" y="132"/>
-      <use href="#bay" x="424" y="234"/><use href="#bay" x="445" y="234"/><use href="#bay" x="466" y="234"/>
-      <use href="#bay" x="424" y="336"/><use href="#bay" x="445" y="336"/><use href="#bay" x="466" y="336"/>
-      <use href="#bay" x="424" y="438"/><use href="#bay" x="445" y="438"/><use href="#bay" x="466" y="438"/>
-    </g>
-
-    <!-- Commutateur -->
-    <rect x="52" y="522" width="456" height="62" rx="3" fill="#dfe2e3"/><path d="M52 580h456" stroke="#9ba1a5" stroke-width="6"/>
-    <use href="#port" x="72" y="544"/><use href="#port" x="97" y="544"/><use href="#port" x="122" y="544"/><use href="#port" x="147" y="544"/>
-    <use href="#port" x="182" y="544"/><use href="#port" x="207" y="544"/><use href="#port" x="232" y="544"/><use href="#port" x="257" y="544"/>
-    <use href="#port" x="292" y="544"/><use href="#port" x="317" y="544"/><use href="#port" x="342" y="544"/><use href="#port" x="367" y="544"/>
-    <use href="#port" x="402" y="544"/><use href="#port" x="427" y="544"/><use href="#port" x="452" y="544"/><use href="#port" x="477" y="544"/>
-    <g fill="#12b5b0"><circle class="led" cx="82" cy="535" r="3.5"/><circle class="led b" cx="107" cy="535" r="3.5"/><circle class="led c" cx="192" cy="535" r="3.5"/><circle class="led" cx="242" cy="535" r="3.5"/><circle class="led b" cx="327" cy="535" r="3.5"/><circle class="led c" cx="437" cy="535" r="3.5"/></g>
-
-    <!-- Câbles : sortent du panneau, longent le montant droit, entrent dans le commutateur -->
-    <g id="cables" fill="none" stroke-linecap="round" pointer-events="none"></g>
-  </svg>
 </header>
 
 <main>
-<section class="band" id="profil" aria-labelledby="t-profil">
-  <h2 id="t-profil">Qui je suis</h2>
-  <p class="lead">Je suis administrateur systèmes à Bruxelles. J'ai commencé par le support et l'infrastructure chez des prestataires multi-clients, puis dans le secteur bancaire. Aujourd'hui, je suis le référent informatique de deux campus de la HE2B : postes sous Entra ID et Intune, réseau, Wi-Fi, comptes et sécurité.</p>
-  <div class="study">
-    <div><h3>Certification</h3>
-      <ul><li class="main"><b>Microsoft SC-900</b><span>Security, Compliance, and Identity Fundamentals, 2025</span></li></ul>
-    </div>
-    <div><h3>Formation</h3>
-      <ul><li><b>Administration systèmes et réseaux</b><span>Diplôme obtenu en juillet 2025, Bruxelles</span></li>
-      <li><b>Cisco Networking Academy</b><span>Cybersécurité, réseaux et matériel, 2024</span></li>
-      <li><b>SecNumacadémie, le MOOC de l'ANSSI</b><span>Sécurité du numérique, 2024</span></li>
-      <li><b>CESS</b><span>Enseignement secondaire supérieur, Bruxelles</span></li></ul>
-    </div>
-    <div><h3>Langues</h3>
-      <ul><li><b>Français</b><span>Langue maternelle</span></li><li><b>Anglais</b><span>B1, usage professionnel</span></li><li><b>Néerlandais</b><span>Notions, A1-A2</span></li></ul>
-    </div>
+<section class="page home" id="accueil" data-title="" tabindex="-1">
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="intro">
+    <h1>Diae Darraz</h1>
+    <p class="role">Administrateur systèmes et modern workplace</p>
+    <p class="text">Je gère les postes, le réseau et le support de l'ISIB, à la HE2B, sur deux campus. J'ai commencé chez des prestataires multi-clients, puis dans le secteur bancaire. Ouvert aux belles opportunités.</p>
+    <div class="actions"><a class="btn" href="#experiences">Voir mes expériences</a><a class="btn ghost" href="#projets">Voir mes projets</a></div>
   </div>
+  <dl class="facts">
+    <div><dt>Poste actuel</dt><dd>HE2B, campus ISIB</dd></div>
+    <div><dt>Certification</dt><dd>Microsoft <span>SC-900</span></dd></div>
+    <div><dt>Spécialité</dt><dd>Entra ID et Intune</dd></div>
+    <div><dt>Ville</dt><dd>Bruxelles</dd></div>
+  </dl>
 </section>
 
-<section class="band dark" id="parcours" aria-labelledby="t-parcours">
-  <h2 id="t-parcours">Parcours</h2>
+<section class="page" id="experiences" data-title="Expériences" tabindex="-1">
+  <h1>Expériences</h1>
   <ol class="jobs">
     <li class="current">
-      <div><p class="when">Poste actuel</p><h3>HE2B, campus ISIB</h3><p class="title">Administrateur systèmes, réseaux et modern workplace. Référent sur deux sites.</p></div>
+      <div><p class="now">Poste actuel</p><h2>HE2B, campus ISIB</h2><p class="title">Administrateur systèmes, réseaux et modern workplace. Référent sur deux sites.</p></div>
       <ul><li><b>Postes et modern workplace :</b> gestion autonome du parc sous Entra ID, déploiement des applications avec Intune, administration des profils utilisateurs.</li><li><b>Réseau et Wi-Fi :</b> reprise et modernisation du réseau sur les deux campus. Segmentation en VLAN, couverture Wi-Fi sur plusieurs étages, création de la topologie de référence.</li><li><b>Systèmes et sécurité :</b> comptes, droits d'accès et politiques de sécurité du personnel et des étudiants.</li><li><b>Support N1 à N3 :</b> point de contact unique pour les incidents matériels, systèmes et réseau, jusqu'à leur résolution.</li></ul>
     </li>
     <li>
-      <div><h3>Everience, en mission chez CACEIS</h3><p class="title">Technicien support IT sur site, N1-N2 (groupe Crédit Agricole)</p></div>
+      <div><h2>Everience, en mission chez CACEIS</h2><p class="title">Technicien support IT sur site, N1-N2 (groupe Crédit Agricole)</p></div>
       <ul><li><b>Support au bureau :</b> point d'entrée unique du site pour les incidents matériels, logiciels et réseau.</li><li><b>Incidents et SLA :</b> suivi complet des tickets dans ServiceNow, selon les délais et les normes d'un environnement bancaire réglementé.</li><li><b>Accès et conformité :</b> habilitations, revues d'accès et application des processus ITIL.</li></ul>
     </li>
     <li>
-      <div><h3>Computile</h3><p class="title">Support IT N2-N3, Microsoft 365 et Entra ID</p></div>
+      <div><h2>Computile</h2><p class="title">Support IT N2-N3, Microsoft 365 et Entra ID</p></div>
       <ul><li>Support sur site et à distance pour plus de 200 utilisateurs, chez plusieurs clients.</li><li>Achat, configuration et déploiement de switchs, Wi-Fi et pare-feu : Cisco, Fortinet, pfSense, Ubiquiti.</li><li>Administration Microsoft 365 : utilisateurs, licences et cycle de vie du matériel.</li><li>Salles de réunion connectées, Teams et Zoom.</li></ul>
     </li>
     <li>
-      <div><h3>NRC Benelux</h3><p class="title">Support IT N2-N3, administration systèmes et réseaux</p></div>
+      <div><h2>NRC Benelux</h2><p class="title">Support IT N2-N3, administration systèmes et réseaux</p></div>
       <ul><li>Support multi-clients sur plus de 15 sites.</li><li>Création et déploiement de GPO, gestion des comptes Active Directory.</li><li>Machines virtuelles sous Hyper-V et VMware.</li><li>Switchs, Wi-Fi et pare-feu : Cisco, Fortinet, pfSense.</li></ul>
     </li>
   </ol>
 </section>
 
-<section class="band" id="competences" aria-labelledby="t-competences">
-  <h2 id="t-competences">Compétences</h2>
-  <dl class="skills">
-    <div id="c-workplace"><dt>Modern workplace</dt><dd>Microsoft 365, Entra ID, Intune, Autopilot, Exchange, Teams, SharePoint, Defender</dd></div>
-    <div id="c-systemes"><dt>Systèmes</dt><dd>Windows Server, Active Directory, GPO, DNS, DHCP, LAPS, WSUS, Ubuntu, Debian</dd></div>
-    <div id="c-reseau"><dt>Réseau</dt><dd>Cisco, Fortinet, pfSense, Ubiquiti, VLAN, STP, OSPF, NAT, VPN IPsec</dd></div>
-    <div><dt>Virtualisation et cloud</dt><dd>VMware, Hyper-V, Proxmox, Azure (en lab)</dd></div>
-    <div><dt>Scripts</dt><dd>PowerShell, Bash</dd></div>
-    <div><dt>Sécurité</dt><dd>Sysmon, journaux Windows, Wireshark, Nmap, Burp Suite, Metasploit, Kali Linux, TryHackMe, Hack The Box</dd></div>
-    <div id="c-support"><dt>Support</dt><dd>N1 à N3, ServiceNow, ITIL</dd></div>
-  </dl>
-
+<section class="page" id="formation" data-title="Formation" tabindex="-1">
+  <h1>Formation</h1>
+  <div class="grid two">
+    <section class="card main cert"><h2>Microsoft SC-900</h2><p>Security, Compliance, and Identity Fundamentals. Certification obtenue en 2025.</p></section>
+    <section class="card"><h2>Administration systèmes et réseaux</h2><p>Diplôme obtenu en juillet 2025, à Bruxelles.</p><h2>CESS</h2><p>Enseignement secondaire supérieur, à Bruxelles.</p></section>
+    <section class="card"><h2>Cours en ligne</h2>
+      <dl class="rows"><div><dt>Cisco Networking Academy</dt><dd>Cybersécurité, réseaux et matériel, 2024</dd></div><div><dt>SecNumacadémie, ANSSI</dt><dd>Sécurité du numérique, 2024</dd></div></dl></section>
+    <section class="card"><h2>Langues</h2>
+      <dl class="rows"><div><dt>Français</dt><dd>Langue maternelle</dd></div><div><dt>Anglais</dt><dd>B1, usage professionnel</dd></div><div><dt>Néerlandais</dt><dd>Notions, A1-A2</dd></div></dl></section>
+  </div>
 </section>
 
-<section class="band" id="projets" aria-labelledby="t-projets">
-  <h2 id="t-projets">Projets</h2>
-  <ul class="cards">
-    <li><a class="card" href="#projet-intune">
-      <div class="view intune" aria-hidden="true"><img src="assets/intune-conformite-mobile.webp" width="616" height="78" alt=""></div>
-      <h3>Lab Modern Workplace</h3><p>Un poste Windows 11 géré de bout en bout avec Intune.</p><span class="more">Voir les détails</span>
-    </a></li>
-    <li><a class="card" href="#projet-soc">
-      <div class="view soc" aria-hidden="true"><img class="fill" src="assets/sysmon-evenement.webp" width="692" height="456" alt=""></div>
-      <h3>Mini-SOC Windows</h3><p>Les journaux d'un domaine centralisés pour repérer une commande suspecte.</p><span class="more">Voir les détails</span>
-    </a></li>
-    <li><a class="card" href="#projet-audit">
-      <div class="view audit" aria-hidden="true"><pre>PS C:\> .\AuditAD.ps1
+<section class="page" id="competences" data-title="Compétences" tabindex="-1">
+  <h1>Compétences</h1>
+  <div class="grid skills">
+    <section class="card main"><h2>Modern workplace</h2><p>Mon domaine principal.</p><ul class="chips"><li>Microsoft 365</li><li>Entra ID</li><li>Intune</li><li>Autopilot</li><li>Exchange</li><li>Teams</li><li>SharePoint</li><li>Defender</li></ul></section>
+    <section class="card "><h2>Systèmes</h2><ul class="chips"><li>Windows Server</li><li>Active Directory</li><li>GPO</li><li>DNS</li><li>DHCP</li><li>LAPS</li><li>WSUS</li><li>Ubuntu</li><li>Debian</li></ul></section>
+    <section class="card "><h2>Réseau</h2><ul class="chips"><li>Cisco</li><li>Fortinet</li><li>pfSense</li><li>Ubiquiti</li><li>VLAN</li><li>STP</li><li>OSPF</li><li>NAT</li><li>VPN IPsec</li></ul></section>
+    <section class="card "><h2>Sécurité</h2><ul class="chips"><li>Sysmon</li><li>Journaux Windows</li><li>Wireshark</li><li>Nmap</li><li>Burp Suite</li><li>Metasploit</li><li>Kali Linux</li><li>TryHackMe</li><li>Hack The Box</li></ul></section>
+    <section class="card "><h2>Virtualisation et cloud</h2><ul class="chips"><li>VMware</li><li>Hyper-V</li><li>Proxmox</li><li>Azure (en lab)</li></ul></section>
+    <section class="card "><h2>Support</h2><ul class="chips"><li>N1 à N3</li><li>ServiceNow</li><li>ITIL</li></ul></section>
+    <section class="card "><h2>Scripts</h2><ul class="chips"><li>PowerShell</li><li>Bash</li></ul></section>
+  </div>
+</section>
+
+<section class="page" id="projets" data-title="Projets" tabindex="-1">
+  <h1>Projets</h1>
+  <div class="grid two">
+    <a class="card project" href="#projet-intune"><div class="view intune" aria-hidden="true"><img src="assets/intune-conformite-mobile.webp" width="616" height="78" alt=""></div><h2>Lab Modern Workplace</h2><p>Un poste Windows 11 géré de bout en bout avec Intune et Entra ID.</p><span class="more">Voir le projet</span></a>
+    <a class="card project" href="#projet-soc"><div class="view soc" aria-hidden="true"><img src="assets/sysmon-evenement.webp" width="692" height="456" alt=""></div><h2>Mini-SOC Windows</h2><p>Les journaux d'un domaine centralisés pour repérer une commande suspecte.</p><span class="more">Voir le projet</span></a>
+    <a class="card project" href="#projet-audit"><div class="view audit" aria-hidden="true"><pre>PS C:\&gt; .\AuditAD.ps1
 
 Domaine : lab.local
 <b>6 comptes présentent une anomalie.</b>
 
 Jean Dupont  | Inactif
-Marie Curie  | Désactivé</pre></div>
-      <h3>Audit Active Directory</h3><p>Un script PowerShell qui signale les comptes à risque.</p><span class="more">Voir les détails</span>
-    </a></li>
-    <li><a class="card" href="#projet-fps">
-      <div class="view fps" aria-hidden="true"><div class="mini"><span style="width:81.2%">50,1</span><span style="width:100%">61,7 images/s</span></div></div>
-      <h3>DiFPSBoost</h3><p>Une application C# pour optimiser Windows 11.</p><span class="more">Voir les détails</span>
-    </a></li>
-  </ul>
-  <div class="also"><p><b>Aussi en lab, sur Azure :</b> déploiement de machines virtuelles, de réseaux virtuels (VNet) et de règles de filtrage (NSG) depuis le portail.</p></div>
+Marie Curie  | Désactivé</pre></div><h2>Audit Active Directory</h2><p>Un script PowerShell qui signale les comptes à risque.</p><span class="more">Voir le projet</span></a>
+    <a class="card project" href="#projet-fps"><div class="view fps" aria-hidden="true"><div class="mini"><span style="width:81.2%">50,1</span><span style="width:100%">61,7 images/s</span></div></div><h2>DiFPSBoost</h2><p>Une application C# pour optimiser Windows 11.</p><span class="more">Voir le projet</span></a>
+  </div>
+  <p class="also"><b>Aussi en lab, sur Azure :</b> machines virtuelles, réseaux virtuels (VNet) et règles de filtrage (NSG), déployés depuis le portail.</p>
 </section>
-</main>
 
-<!-- Détails des projets, ouverts depuis les cartes -->
-<dialog class="project" id="projet-intune" aria-label="Lab Modern Workplace">
-  <form method="dialog"><button class="btn full">Fermer</button></form>
-  <article>
+<section class="page detail" id="projet-intune" data-title="Lab Modern Workplace" data-tab="projets" tabindex="-1">
+  <a class="back" href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Tous les projets</a>
     <div class="head">
       <div>
-        <h3>Un poste Windows 11 géré de bout en bout dans le cloud</h3>
+        <h1>Un poste Windows 11 géré de bout en bout dans le cloud</h1>
         <p class="tags">Microsoft 365 E5, Entra ID, Intune, Autopilot, Windows Update for Business, PowerShell</p>
       </div>
       <div>
         <p>J'ai monté un tenant Microsoft 365 de lab pour gérer un poste, de son premier démarrage à ses mises à jour. Le dépôt contient les configurations, les scripts, un runbook et un guide de dépannage.</p>
-        <a class="repo" href="https://github.com/DiCR77/Entra-Intune-Enterprise-Architecture">Voir le lab sur GitHub</a>
+        <a class="btn" href="https://github.com/DiCR77/Entra-Intune-Enterprise-Architecture">Voir le lab sur GitHub</a>
       </div>
     </div>
     <ol class="flow">
@@ -426,20 +168,18 @@ Marie Curie  | Désactivé</pre></div>
       <figure class="half"><a href="assets/autopilot-profil.webp"><img src="assets/autopilot-profil.webp" width="478" height="314" loading="lazy" alt="Profil Autopilot AP_WIN11 : déploiement géré par l'utilisateur, jonction Microsoft Entra, compte standard."></a><figcaption><b>Le profil Autopilot.</b> Jonction Entra ID, compte utilisateur standard.</figcaption></figure>
       <figure class="half"><a href="assets/acces-conditionnel.webp"><img src="assets/acces-conditionnel.webp" width="640" height="420" loading="lazy" alt="Stratégie d'accès conditionnel exigeant un appareil conforme, en mode rapport uniquement."></a><figcaption><b>La stratégie d'accès conditionnel,</b> ici en mode rapport : elle est évaluée avant d'être appliquée.</figcaption></figure>
     </div>
-  </article>
-</dialog>
+</section>
 
-<dialog class="project" id="projet-soc" aria-label="Mini-SOC Windows">
-  <form method="dialog"><button class="btn full">Fermer</button></form>
-  <article>
+<section class="page detail" id="projet-soc" data-title="Mini-SOC Windows" data-tab="projets" tabindex="-1">
+  <a class="back" href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Tous les projets</a>
     <div class="head">
       <div>
-        <h3>Un mini-SOC qui repère un PowerShell suspect</h3>
+        <h1>Un mini-SOC qui repère un PowerShell suspect</h1>
         <p class="tags">Sysmon, Windows Event Collector, WinRM, Kerberos, GPO, Active Directory</p>
       </div>
       <div>
         <p>J'ai centralisé les journaux de sécurité d'un domaine Active Directory, sans agent tiers. Pour tester la chaîne, j'ai lancé une commande qui contourne la politique d'exécution de PowerShell. L'événement est bien remonté au serveur.</p>
-        <a class="repo" href="https://github.com/DiCR77/Mini-SOC-Windows-Detection-Lab">Voir le mini-SOC sur GitHub</a>
+        <a class="btn" href="https://github.com/DiCR77/Mini-SOC-Windows-Detection-Lab">Voir le mini-SOC sur GitHub</a>
       </div>
     </div>
     <ol class="flow three">
@@ -454,18 +194,16 @@ Marie Curie  | Désactivé</pre></div>
         <figure><a href="assets/wec-souscription.webp"><img src="assets/wec-souscription.webp" width="798" height="300" loading="lazy" alt="Observateur d'événements : la souscription Collecte-Sysmon est active."></a><figcaption><b>La souscription côté serveur,</b> active et initiée par le poste source.</figcaption></figure>
       </div>
     </div>
-  </article>
-</dialog>
+</section>
 
-<dialog class="project" id="projet-audit" aria-label="Audit Active Directory">
-  <form method="dialog"><button class="btn full">Fermer</button></form>
-  <article>
+<section class="page detail" id="projet-audit" data-title="Audit Active Directory" data-tab="projets" tabindex="-1">
+  <a class="back" href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Tous les projets</a>
     <div class="split">
       <div>
-        <h3>L'audit d'un Active Directory en un script</h3>
+        <h1>L'audit d'un Active Directory en un script</h1>
         <p class="tags">PowerShell, Active Directory, journaux de sécurité Windows</p>
         <p>Le script liste les comptes désactivés, inactifs depuis plus de 90 jours ou dont le mot de passe n'expire jamais. Il relève aussi les administrateurs du domaine et les échecs de connexion des dernières 24 heures. Tout sort dans un rapport texte.</p>
-        <a class="repo" href="https://github.com/DiCR77/Active-Directory-Security-Auditor">Voir le script sur GitHub</a>
+        <a class="btn" href="https://github.com/DiCR77/Active-Directory-Security-Auditor">Voir le script sur GitHub</a>
       </div>
     <figure>
 <pre class="report" tabindex="0" aria-label="Exemple de rapport d'audit">PS C:\> .\AuditAD.ps1
@@ -486,18 +224,16 @@ Guest_Local               | Désactivé, Inactif
       <figcaption>Extrait du rapport d'exemple fourni dans le dépôt. Les comptes sont fictifs.</figcaption>
     </figure>
     </div>
-  </article>
-</dialog>
+</section>
 
-<dialog class="project" id="projet-fps" aria-label="DiFPSBoost">
-  <form method="dialog"><button class="btn full">Fermer</button></form>
-  <article>
+<section class="page detail" id="projet-fps" data-title="DiFPSBoost" data-tab="projets" tabindex="-1">
+  <a class="back" href="#projets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Tous les projets</a>
     <div class="split">
       <div>
-        <h3>DiFPSBoost, une application pour optimiser Windows 11</h3>
+        <h1>DiFPSBoost, une application pour optimiser Windows 11</h1>
         <p class="tags">C#, .NET, WPF, architecture MVVM</p>
         <p>L'application règle les services, le réseau et l'alimentation de Windows 11. Elle propose un point de restauration avant toute modification et affiche chaque action en direct. Elle me sert aussi d'application Win32 de test dans mon lab Intune.</p>
-        <a class="repo" href="https://github.com/DiCR77/Win11FpsBoost">Voir l'application sur GitHub</a>
+        <a class="btn" href="https://github.com/DiCR77/Win11FpsBoost">Voir l'application sur GitHub</a>
       </div>
     <figure>
       <dl class="bench">
@@ -507,57 +243,17 @@ Guest_Local               | Désactivé, Inactif
       <figcaption style="margin-top:20px">Mon test sur un seul jeu (Unturned) et une seule machine (Ryzen 7 5700U, graphique intégré).</figcaption>
     </figure>
     </div>
-  </article>
-</dialog>
+</section>
 
-<footer class="band contact" id="contact">
-  <h2>Contact</h2>
+<section class="page contact" id="contact" data-title="Contact" tabindex="-1">
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1>Contact</h1>
   <a class="mail" href="mailto:diae684@gmail.com">diae684@gmail.com</a>
   <p>Bruxelles, Belgique. Permis B.</p>
-  <div class="actions">
-    <a class="btn full" href="https://linkedin.com/in/diaedarraz">LinkedIn</a>
-    <a class="btn" href="https://github.com/DiCR77">GitHub</a>
-    <a class="btn" href="CV.pdf">CV en PDF (juillet 2026)</a>
-  </div>
-</footer>
+  <div class="actions"><a class="btn" href="https://linkedin.com/in/diaedarraz">LinkedIn</a><a class="btn ghost" href="https://github.com/DiCR77">GitHub</a><a class="btn ghost" href="CV.pdf">CV en PDF (juillet 2026)</a></div>
+</section>
+</main>
 
-<script>
-{
-  // Câbles de la baie : [port du panneau, port du commutateur, décalage, couleur, ombre]
-  const cables = [
-    [377, 412, 0, '#12b5b0', '#0a7370'],
-    [437, 352, 13, '#ffcf24', '#b08900'],
-    [462, 462, 26, '#ffffff', '#a4a9ad'],
-    [487, 487, 39, '#f0593e', '#9c2f1b'],
-  ];
-  document.getElementById('cables').innerHTML = cables.map(([a, b, d, color, shade], i) => {
-    const x = 500 + d, drop = 600 + i * 12;
-    const path = `M${a} 84C${a} ${118 + i * 4} ${x} ${92 + i * 4} ${x} 170V500C${x} ${drop + 30} ${b} ${drop + 40} ${b} 566`;
-    return `<path d="${path}" stroke="${shade}" stroke-width="11"/><path d="${path}" stroke="${color}" stroke-width="7"/>` +
-      [[a, 66], [b, 548]].map(([px, py]) => `<rect x="${px - 8}" y="${py}" width="16" height="22" rx="3" fill="${color}" stroke="${shade}" stroke-width="2"/>`).join('');
-  }).join('');
-
-  // Projets : #projet-xxx dans l'adresse ouvre la fenêtre, le bouton retour la ferme.
-  const dialogs = document.querySelectorAll('dialog.project');
-  const sync = () => dialogs.forEach(d => {
-    const wanted = location.hash === '#' + d.id;
-    if (wanted && !d.open) { d.showModal(); d.scrollTop = 0; }
-    if (!wanted && d.open) d.close();
-  });
-  dialogs.forEach(d => {
-    d.addEventListener('close', () => { if (location.hash === '#' + d.id) history.replaceState(null, '', '#projets'); });
-    d.addEventListener('click', e => { if (e.target === d) d.close(); });
-  });
-  addEventListener('hashchange', sync);
-  sync();
-
-  const root = document.documentElement;
-  document.getElementById('theme').addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  });
-}
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
